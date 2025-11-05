@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg custom-navbar shadow-sm fixed-top animate__animated animate__fadeInDown">
+    <div class="container">
+<a class="navbar-brand d-flex align-items-center fw-bold text-decoration-none" routerLink="/">
+  <div class="d-flex align-items-center gap-2">
+    <div class="bg-white rounded-circle p-1 d-flex align-items-center justify-content-center" 
+     style="width: 60px; height: 60px; overflow: hidden;">
+  <img src="assets/logoHorEn.png" 
+       alt="Logo" 
+       class="img-fluid" 
+       style="width: 100%; height: 100%; object-fit: cover;" />
+</div>
+
+  </div>
+</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Basculer la navigation">
+        <i class="bi bi-list fs-2 text-primary"></i>
+      </button>
+  
+      <div class="collapse navbar-collapse justify-content-center" id="navbarContent">
+        <ul class="navbar-nav mb-2 mb-lg-0 d-flex align-items-center gap-3">
+          <li class="nav-item">
+            <a class="nav-link px-3 py-2 rounded hover-link d-flex align-items-center gap-2"
+              routerLink="/Accueil"
+              [ngClass]="{ 'active': isActivated('/Accueil') }">
+              <i class="bi bi-house-door-fill fs-5"></i> Accueil
+            </a>
+          </li>
+          <!-- <li class="nav-item">
+            <a class="nav-link px-3 py-2 rounded hover-link d-flex align-items-center gap-2"
+              routerLink="/about"
+              [ngClass]="{ 'active': isActivated('/about') }">
+              <i class="bi bi-stars fs-5"></i> À propos
+            </a>
+          </li> -->
+          <li class="nav-item">
+            <a class="nav-link px-3 py-2 rounded hover-link d-flex align-items-center gap-2"
+              routerLink="/contact"
+              [ngClass]="{ 'active': isActivated('/contact') }">
+              <i class="bi bi-envelope-fill fs-5"></i> Contact
+            </a>
+          </li>
+          <li class="nav-item">
+            <a [ngClass]="{ 'active': isActivated('/login') }" class="nav-link px-3 py-2 rounded hover-link d-flex align-items-center gap-2" routerLink="/login">
+              <i class="bi bi-box-arrow-in-right fs-5"></i> Connexion
+            </a>
+          </li>
+                <li class="nav-item">
+            <a  [ngClass]="{ 'active': isActivated('/register') }" class="nav-link px-3 py-2 rounded hover-link d-flex align-items-center gap-2" routerLink="/register">
+              <i class="bi bi-person-plus-fill fs-5"></i> S'inscrire
+            </a>
+          </li>
+  
+         
+        </ul>
+      </div>
+    </div>
+  </nav>
+  

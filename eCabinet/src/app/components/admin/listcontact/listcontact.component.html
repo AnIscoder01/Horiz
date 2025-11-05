@@ -1,0 +1,57 @@
+<div class="container mt-5">
+<div class="card shadow-lg">
+  <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold text-primary">
+      <i class="bi bi-people-fill me-2"></i>Liste des contacts
+    </h4>
+
+   
+  </div>
+
+  <div class="table-responsive  rounded">
+    <table class="table table-hover table-striped align-middle">
+      <thead class="table-primary text-center">
+        <tr>
+          <th><i class="bi bi-person-circle me-1"></i>Nom complet</th>
+          <th><i class="bi bi-envelope me-1"></i>Email</th>
+          <th><i class="bi bi-chat-text me-1"></i>Message</th>
+           <th><i class="bi bi-action me-1"></i>Actions</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <tr *ngFor="let contact of contacts">
+          <td>{{ contact.fullName }}</td>
+          <td>{{ contact.email }}</td>
+          <td>{{ contact.message }}</td>
+          <td> <button type="button" (click)="deletec(contact.id)" class="btn btn-sm btn-outline-danger">
+                    <i class="fas fa-trash-alt"></i>
+                  </button></td>
+        </tr>
+        <tr *ngIf="contacts.length === 0">
+          <td colspan="3" class="text-muted">Aucun contact trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="mt-4 d-flex justify-content-center" aria-label="Pagination">
+    <ul class="pagination pagination-rounded">
+      <li class="page-item" [class.disabled]="currentPage === 0">
+        <button class="page-link" (click)="prevPage()">
+          <i class="bi bi-arrow-left"></i> Précédent
+        </button>
+      </li>
+      <li class="page-item disabled">
+        <span class="page-link">Page {{ currentPage + 1 }} / {{ totalPages }}</span>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+        <button class="page-link" (click)="nextPage()">
+          Suivant <i class="bi bi-arrow-right"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+  </div>
+</div>
+</div>

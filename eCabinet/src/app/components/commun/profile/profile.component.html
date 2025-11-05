@@ -1,0 +1,202 @@
+<div class="container mt-2">
+  <div
+    *ngIf="user"
+    class="card p-3 mx-auto shadow-lg border-0 rounded-4 bg-light"
+    style="max-width: 900px"
+  >
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4 text-center">
+        <img
+        *ngIf="imagePreview && selectedFile; else defaultImage"
+        [src]="imagePreview"
+        class="rounded-circle border border-3 border-secondary shadow-sm mb-3"
+        width="140"
+        height="140"
+        alt="Aperçu de l'image"
+      />
+      
+      <ng-template #defaultImage>
+        <img
+          *ngIf="user.imageurl; else noImage"
+          [src]="'http://localhost:8085/images/images/' + user.imageurl"
+          class="rounded-circle border border-3 border-secondary shadow-sm mb-3"
+          width="140"
+          height="140"
+          alt="Image de profil"
+      />
+        <ng-template #noImage>
+          <img
+            src="assets/avatardefault_92824.png"
+            width="140"
+            height="140"
+            class="rounded-circle border border-3 border-secondary shadow-sm mb-3"
+            alt="Image de profil par défaut"
+      />
+        </ng-template>
+      </ng-template>
+      
+        <h4 class="text-secondary fw-bold">{{ user.nom }} {{ user.prenom }}</h4>
+        <span class="badge bg-primary text-white fw-semibold">
+          <i class="bi bi-person-circle"></i>
+
+          {{ user.roles[0].name.replace("ROLE_", "") }}
+        </span>
+      </div>
+
+      <div class="col-md-8">
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <i class="bi bi-envelope"></i> <strong>Email :</strong>
+            <div>{{ user.username }}</div>
+          </div>
+          <div class="col-md-6 mb-2" *ngIf="user.roles[0].name == 'ROLE_AGENT'">
+            <i class="bi bi-calendar"></i> <strong>Âge :</strong>
+            <div>{{ user.age }}</div>
+          </div>
+          <div class="col-md-6 mb-2" *ngIf="user.roles[0].name == 'ROLE_AGENT'">
+            <i class="bi bi-speedometer2"></i> <strong>Maladie Chronique :</strong>
+            <div>
+        <span [ngClass]="user.mchronique ? 'text-success' : 'text-danger'">
+          {{ user.mchronique ? 'Oui' : 'Non' }}
+        </span>
+      </div>
+          </div>
+          <div class="col-md-6 mb-2">
+            <i class="bi bi-telephone"></i> <strong>Téléphone :</strong>
+            <div>{{ user.phone }}</div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Changer votre photo de profil</label>
+          
+            <div class="input-group mb-2">
+              <label for="fileInput" class="input-group-text btn btn-outline-secondary">
+                <i class="bi bi-upload me-1"></i> Choisir une image
+              </label>
+              <input
+                type="file"
+                id="fileInput"
+                (change)="onImageSelected($event)"
+                hidden
+              />
+              <input
+                type="text"
+                class="form-control"
+                [value]="selectedFile?.name || ''"
+                placeholder="Aucune image sélectionnée"
+                readonly
+              />
+            </div>
+         
+              
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-outline-primary w-100"
+                [disabled]="!selectedFile"
+                (click)="uploadImage()"
+              >
+                <i class="bi bi-upload me-1"></i> Mettre à jour
+              </button>
+          
+              <button
+                *ngIf="user.imageurl"
+                class="btn btn-outline-danger w-100"
+                (click)="deleteProfileImage(user.id)"
+              >
+                <i class="bi bi-trash me-1"></i> Supprimer
+              </button>
+            </div>
+          </div>
+          
+
+        <div class="bg-white p-3 rounded shadow-sm mt-3">
+          <h5 class="mb-3">
+            <i class="bi bi-shield-lock"></i> Changer le mot de passe
+          </h5>
+
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+            <div class="row g-3">
+              <div class="col-md-12">
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Mot de passe actuel"
+                  formControlName="currentPassword"
+                />
+                <div
+                  *ngIf="
+                    passwordForm.get('currentPassword')?.touched &&
+                    passwordForm.get('currentPassword')?.invalid
+                  "
+                  class="text-danger mt-1"
+                >
+                  Ce champ est requis.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Nouveau mot de passe"
+                  formControlName="newPassword"
+                />
+                <div
+                  *ngIf="
+                    passwordForm.get('newPassword')?.touched &&
+                    passwordForm.get('newPassword')?.invalid
+                  "
+                  class="text-danger mt-1"
+                >
+                  <div
+                    *ngIf="passwordForm.get('newPassword')?.errors?.['required']"
+                  >
+                    Ce champ est requis.
+                  </div>
+                  <div
+                    *ngIf="passwordForm.get('newPassword')?.errors?.['minlength']"
+                  >
+                    Minimum 6 caractères requis.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Confirmer mot de passe"
+                  formControlName="confirmPassword"
+                />
+                <div
+                  *ngIf="
+                    passwordForm.hasError('mismatch') &&
+                    passwordForm.get('confirmPassword')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  Les mots de passe ne correspondent pas.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="col-12">
+                  <button
+                    type="submit"
+                    class="btn btn-success w-100"
+                    [disabled]="passwordForm.invalid"
+                  >
+                    <i class="bi bi-check-circle me-1"></i> Confirmer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

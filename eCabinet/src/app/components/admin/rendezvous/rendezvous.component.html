@@ -1,0 +1,68 @@
+<div class="container my-4">
+<div class="card bg-white border-0 rounded-4 shadow-lg p-4">
+  <div class="card-body">
+      <h2 class="text-center text-primary mb-4">
+    <i class="fas fa-calendar-alt me-2"></i> Les Rendez-vous
+  </h2>
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Chargement des rendez-vous...</p>
+  </div>
+
+  <div *ngIf="!loading && rendezvous.length > 0" class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th scope="col"><i class="fas fa-user-md"></i> Médecin</th>
+          <th scope="col"><i class="fas fa-calendar-day"></i> Date</th>
+          <th scope="col"><i class="fas fa-clock"></i> Heure</th>
+          <th scope="col"><i class="fas fa-heartbeat"></i> Symptômes</th>
+            <th scope="col"><i class="fas fa-user-md"></i> Patient</th>
+
+          <th scope="col"><i class="fas fa-cogs"></i> Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rdv of rendezvous">
+          <td>
+            <div class="d-flex align-items-center justify-content-center">
+              <img [src]="rdv.medecin?.imageurl ? 'http://localhost:8085/images/images/' + rdv.medecin.imageurl : 'assets/avatardefault_92824.png'"
+                   class="rounded-circle border border-2 border-primary me-2"
+                   width="45" height="45" alt="Médecin">
+              <span class="fw-semibold">{{ rdv.medecin?.nom }} {{ rdv.medecin?.prenom }}</span>
+            </div>
+          </td>
+          <td><span class="badge bg-light text-dark">{{ rdv.date }}</span></td>
+          <td>
+            <span class="badge bg-warning text-dark">
+              {{ rdv.time.substring(0,5) }} - {{ addOneHour(rdv.time) }}
+            </span>
+          </td>
+          <td>
+            {{ rdv.symptomes || 'Non spécifiés' }}
+          </td>
+           <td>     <div class="d-flex align-items-center justify-content-center">
+              <img [src]="rdv.user?.imageurl ? 'http://localhost:8085/images/images/' + rdv.user.imageurl : 'assets/avatardefault_92824.png'"
+                   class="rounded-circle border border-2 border-primary me-2"
+                   width="45" height="45" alt="Patient">
+              <span class="fw-semibold">{{ rdv.user.nom }} {{ rdv.user?.prenom }}</span>
+            </div></td>
+          <td>
+              
+            <button class="btn btn-outline-danger btn-sm" (click)="deleteRendezvous(rdv.id)">
+              <i class="fas fa-trash-alt me-1"></i> 
+            </button>
+          </td>
+         
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && rendezvous.length === 0" class="alert alert-info text-center">
+    <i class="fas fa-info-circle me-2"></i> Aucun rendez-vous trouvé.
+  </div>
+  </div>
+</div>
+</div>

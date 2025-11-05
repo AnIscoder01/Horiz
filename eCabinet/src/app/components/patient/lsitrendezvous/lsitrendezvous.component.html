@@ -1,0 +1,7 @@
+<div *ngIf="loading" class="loading">
+  Chargement des rendez-vous...
+</div>
+
+<div *ngIf="!loading">
+  <full-calendar [options]="calendarOptions"></full-calendar>
+</div>

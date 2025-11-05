@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 100%; max-width: 450px;">
+      <h2 class="text-center text-primary mb-4">Se connecter</h2>
+  
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+        <div class="mb-3">
+          <label class="form-label d-flex align-items-center">
+            <i class="bi bi-envelope me-2"></i> Email
+          </label>
+          <div class="input-group">
+            <input type="email" class="form-control form-control-sm" formControlName="username"
+              [class.is-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+          </div>
+          <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" class="invalid-feedback">
+            Email valide requis.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label class="form-label d-flex align-items-center">
+            <i class="bi bi-lock me-2"></i> Mot de passe
+          </label>
+          <div class="input-group">
+            <input [type]="showPassword ? 'text' : 'password'" class="form-control form-control-sm" formControlName="password"
+            [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="showPassword = !showPassword"  [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+          
+          </div>
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="invalid-feedback">
+            Mot de passe requis.
+          </div>
+        </div>
+  
+        <button class="btn btn-primary w-100" type="submit" [disabled]="loginForm.invalid">
+          <i class="bi bi-box-arrow-in-right"></i> Se connecter
+        </button>
+      </form>
+  
+      <div class="text-center mt-3">
+        <span>Pas encore de compte? <a routerLink="/register" class="text-primary">Créer un compte</a></span>
+      </div>
+    </div>
+  </div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055">
+    <div *ngIf="showErrorToast" class="toast align-items-center text-bg-danger border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ errorMessage }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showErrorToast = false"></button>
+      </div>
+    </div>
+  </div>
+  

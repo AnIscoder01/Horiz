@@ -1,0 +1,141 @@
+<div class="container py-5">
+    <div class="card bg-white border-0 rounded-4 shadow-lg p-4">
+      <h2 class="text-center text-primary mb-4">
+        <i class="fas fa-users me-2"></i>Gestion des medecins
+      </h2>  
+      <div class="row mb-4 align-items-center">
+        <div class="col-auto">
+          <button class="btn btn-outline-primary" (click)="showForm = !showForm">
+            <i class="fas fa-user-plus me-2"></i>
+            {{ showForm ? 'Fermer le formulaire' : 'Ajouter un medecin' }}
+          </button>
+        </div>
+        <div class="col">
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control" placeholder="Rechercher par nom, prénom ou email..." [(ngModel)]="searchText">
+          </div>
+        </div>
+      </div>
+      
+      <form *ngIf="showForm" [formGroup]="userForm" (ngSubmit)="submitForm()" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nom</label>
+            <input formControlName="nom" class="form-control" placeholder="Entrez le nom" />
+            <div *ngIf="userForm.get('nom')?.touched && userForm.get('nom')?.invalid" class="text-danger mt-1">
+              <div *ngIf="userForm.get('nom')?.errors?.['required']">Ce champ est requis.</div>
+              <div *ngIf="userForm.get('nom')?.errors?.['pattern']">Le nom doit contenir uniquement des lettres (A-Z, a-z).</div>
+            </div>
+          </div>
+        
+          <div class="col-md-6">
+            <label class="form-label">Prénom</label>
+            <input formControlName="prenom" class="form-control" placeholder="Entrez le prénom" />
+            <div *ngIf="userForm.get('prenom')?.touched && userForm.get('prenom')?.invalid" class="text-danger mt-1">
+              <div *ngIf="userForm.get('prenom')?.errors?.['required']">Ce champ est requis.</div>
+              <div *ngIf="userForm.get('prenom')?.errors?.['pattern']">Le prénom doit contenir uniquement des lettres (A-Z, a-z).</div>
+            </div>
+          </div>
+        
+      
+        <div class="col-md-6">
+          <label class="form-label">Téléphone</label>
+          <input formControlName="phone" class="form-control" placeholder="Entrez un numéro de téléphone" />
+          <div *ngIf="userForm.get('phone')?.touched && userForm.get('phone')?.invalid" class="text-danger mt-1">
+            <div *ngIf="userForm.get('phone')?.errors?.['required']">Ce champ est requis.</div>
+            <div *ngIf="userForm.get('phone')?.errors?.['pattern']">Numéro de téléphone invalide.</div>
+          </div>
+        </div>
+      
+    
+      
+        <div class="col-md-6" *ngIf="!editingUserId">
+          <label class="form-label">Email</label>
+          <input formControlName="username" type="email" class="form-control" placeholder="Entrez un email" />
+          <div *ngIf="userForm.get('username')?.touched && userForm.get('username')?.invalid" class="text-danger mt-1">
+            <div *ngIf="userForm.get('username')?.errors?.['required']">Ce champ est requis.</div>
+            <div *ngIf="userForm.get('username')?.errors?.['email']">Email invalide.</div>
+          </div>
+        </div>
+      
+        <div class="col-md-6" *ngIf="!editingUserId">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" formControlName="password" class="form-control" placeholder="Entrez un mot de passe" />
+          <div *ngIf="userForm.get('password')?.touched && userForm.get('password')?.invalid" class="text-danger mt-1">
+            <div *ngIf="userForm.get('password')?.errors?.['required']">Ce champ est requis.</div>
+            <div *ngIf="userForm.get('password')?.errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères.</div>
+          </div>
+        </div>
+      
+      
+      
+       
+      
+        <div class="col-12 text-center mt-3">
+          <button type="submit" class="btn btn-success me-2" [disabled]="userForm.invalid">
+            <i class="fas fa-check me-1"></i>{{ editingUserId ? 'Mettre à jour' : 'Créer' }}
+          </button>
+          <button type="button" (click)="resetForm()" class="btn btn-primary">
+            <i class="fas fa-undo me-1"></i>Réinitialiser
+          </button>
+        </div>
+      </form>
+      <div *ngIf="!showForm">
+      
+       
+        <div class="table-responsive" *ngIf="filteredUsers().length > 0">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light text-center">
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Telephone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of filteredUsers()" class="text-center">
+                <td>{{ user.id }}</td>
+                <td>{{ user.nom }}</td>
+                <td>{{ user.prenom }}</td>
+                <td>{{ user.username }}</td>
+                <td >{{user.phone}}</td>
+                <td>
+                  <button (click)="editUser(user)" class="btn btn-sm btn-outline-primary me-1">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button (click)="deleteUser(user.id)" class="btn btn-sm btn-outline-danger">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+      
+              
+          </table>
+        </div>
+        <div class="d-flex justify-content-center mt-3" *ngIf="filteredUsers().length >0">
+            <nav>
+              <ul class="pagination">
+                <li class="page-item" [class.disabled]="currentPage === 0">
+                  <a class="page-link" (click)="prevPage()">Précédent</a>
+                </li>
+          
+                <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index" [class.active]="i === currentPage">
+                  <a class="page-link" (click)="goToPage(i)">{{ i + 1 }}</a>
+                </li>
+          
+                <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+                  <a class="page-link" (click)="nextPage()">Suivant</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        <div *ngIf="filteredUsers().length === 0" class="alert alert-primary text-center">
+          Aucun medecin trouvé.
+      </div>
+    </div>
+  </div>
+  

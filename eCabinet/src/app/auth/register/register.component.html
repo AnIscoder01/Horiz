@@ -1,0 +1,147 @@
+<div class="container">
+    <div class="d-flex justify-content-center align-items-center min-vh-100 mt-5">
+        <div class="card shadow-lg border-0 rounded-4 p-4" >
+          <h2 class="text-center text-primary mb-4">Créer un compte</h2>
+      
+          <form [formGroup]="userForm" (ngSubmit)="onRegister()" class="row g-3">
+                <div class="col-md-4">
+              <label class="form-label">identifiant</label>
+              <input formControlName="identifiant" class="form-control" placeholder="Entrez le identifiant"  [class.is-invalid]="userForm.get('identifiant')?.invalid && userForm.get('identifiant')?.touched" />
+              <div *ngIf="userForm.get('identifiant')?.touched && userForm.get('identifiant')?.invalid" class="invalid-feedback">
+                <div *ngIf="userForm.get('identifiant')?.errors?.['required']">Ce champ est requis.</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Nom</label>
+                <input formControlName="nom" class="form-control" placeholder="Entrez le nom"  [class.is-invalid]="userForm.get('nom')?.invalid && userForm.get('nom')?.touched" />
+                <div *ngIf="userForm.get('nom')?.touched && userForm.get('nom')?.invalid" class="invalid-feedback">
+                  <div *ngIf="userForm.get('nom')?.errors?.['required']">Ce champ est requis.</div>
+                  <div *ngIf="userForm.get('nom')?.errors?.['pattern']">Le nom doit contenir uniquement des lettres (A-Z, a-z).</div>
+                </div>
+              </div>
+            
+              <div class="col-md-4">
+                <label class="form-label">Prénom</label>
+                <input formControlName="prenom" class="form-control" placeholder="Entrez le prénom"  [class.is-invalid]="userForm.get('prenom')?.invalid && userForm.get('prenom')?.touched" />
+                <div *ngIf="userForm.get('prenom')?.touched && userForm.get('prenom')?.invalid" class="invalid-feedback">
+                  <div *ngIf="userForm.get('prenom')?.errors?.['required']">Ce champ est requis.</div>
+                  <div *ngIf="userForm.get('prenom')?.errors?.['pattern']">Le prénom doit contenir uniquement des lettres (A-Z, a-z).</div>
+                </div>
+              </div>
+            
+          
+            <div class="col-md-4">
+              <label class="form-label">Téléphone</label>
+              <input formControlName="phone" class="form-control" placeholder="Entrez un numéro de téléphone"  [class.is-invalid]="userForm.get('phone')?.invalid && userForm.get('phone')?.touched" />
+              <div *ngIf="userForm.get('phone')?.touched && userForm.get('phone')?.invalid" class="invalid-feedback">
+                <div *ngIf="userForm.get('phone')?.errors?.['required']">Ce champ est requis.</div>
+                <div *ngIf="userForm.get('phone')?.errors?.['pattern']">Numéro de téléphone invalide.</div>
+              </div>
+            </div>
+          
+            <div class="col-md-4">
+              <label class="form-label">CNRPS</label>
+              <input formControlName="cnrps" class="form-control" placeholder="Entrez le cnrps"  [class.is-invalid]="userForm.get('cnrps')?.invalid && userForm.get('cnrps')?.touched" />
+              <div *ngIf="userForm.get('cnrps')?.touched && userForm.get('cnrps')?.invalid" class="invalid-feedback">
+                <div *ngIf="userForm.get('cnrps')?.errors?.['required']">Ce champ est requis.</div>
+              </div>
+            </div>
+                 <div class="col-md-4">
+              <label class="form-label">Âge</label>
+              <input type="number" formControlName="age" class="form-control" placeholder="Entrez l'âge"  [class.is-invalid]="userForm.get('age')?.invalid && userForm.get('age')?.touched" />
+              <div *ngIf="userForm.get('age')?.touched && userForm.get('age')?.invalid" class="invalid-feedback">
+                <div *ngIf="userForm.get('age')?.errors?.['required']">Ce champ est requis.</div>
+                <div *ngIf="userForm.get('age')?.errors?.['min']">Âge invalide.</div>
+              </div>
+            </div>
+            <div class="col-md-4" >
+              <label class="form-label">Email</label>
+              <input formControlName="username" type="email" class="form-control" placeholder="Entrez un email"  [class.is-invalid]="userForm.get('username')?.invalid && userForm.get('username')?.touched" />
+              <div *ngIf="userForm.get('username')?.touched && userForm.get('username')?.invalid" class="invalid-feedback">
+                <div *ngIf="userForm.get('username')?.errors?.['required']">Ce champ est requis.</div>
+                <div *ngIf="userForm.get('username')?.errors?.['email']">Email invalide.</div>
+              </div>
+            </div>
+          
+            <div class="col-md-4" >
+              <label class="form-label">Mot de passe</label>
+              <input type="password" formControlName="password" class="form-control" placeholder="Entrez un mot de passe"  [class.is-invalid]="userForm.get('password')?.invalid && userForm.get('password')?.touched" />
+              <div *ngIf="userForm.get('password')?.touched && userForm.get('password')?.invalid" class="invalid-feedback">
+                <div *ngIf="userForm.get('password')?.errors?.['required']">Ce champ est requis.</div>
+                <div *ngIf="userForm.get('password')?.errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères.</div>
+              </div>
+            </div>
+          <div class="col-md-4">
+  <label class="form-label">Confirmer le mot de passe</label>
+  <input 
+    type="password" 
+    formControlName="confirmPassword" 
+    class="form-control" 
+    placeholder="Confirmez le mot de passe" 
+    [class.is-invalid]="userForm.get('confirmPassword')?.invalid && userForm.get('confirmPassword')?.touched || userForm.errors?.['passwordMismatch']" 
+  />
+ 
+  <div *ngIf="userForm.errors?.['passwordMismatch'] && userForm.get('confirmPassword')?.touched" class="text-danger">
+    Les mots de passe ne correspondent pas.
+  </div>
+</div>
+          
+     
+          
+<div class="col-md-6">
+  <label class="form-label">Vous souffrez de maladies chroniques :</label>
+  <div class="d-flex align-items-center gap-3">
+    <div class="form-check form-check-inline">
+      <input type="radio" id="maladieOui" class="form-check-input" formControlName="mchronique" [value]="true" />
+      <label class="form-check-label" for="maladieOui">Oui</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input type="radio" id="maladieNon" class="form-check-input" formControlName="mchronique" [value]="false" />
+      <label class="form-check-label" for="maladieNon">Non</label>
+    </div>
+  </div>
+
+  <div *ngIf="userForm.get('mchronique')?.touched && userForm.get('mchronique')?.invalid" class="text-danger mt-1">
+    <div *ngIf="userForm.get('mchronique')?.errors?.['required']">Ce champ est requis.</div>
+  </div>
+</div>
+
+
+          
+            <div class="col-12 text-center mt-3">
+              <button type="submit" class="btn btn-success me-2" [disabled]="userForm.invalid">
+                <i class="fas fa-check me-1"></i>Créer un compte
+              </button>
+             
+            </div>
+          </form>
+          <div class="text-center mt-3">
+            <span>J’ai déjà un compte ? 
+              <a routerLink="/login" class="text-primary text-decoration-none">Se connecter</a>
+            </span>
+          </div>
+          
+        </div>
+      </div>
+</div>
+  
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055">
+    <div *ngIf="showSuccessToast" class="toast align-items-center text-bg-primary border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ successMessage }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showSuccessToast = false"></button>
+      </div>
+    </div>
+  
+    <div *ngIf="showErrorToast" class="toast align-items-center text-bg-danger border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ errorMessage }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showErrorToast = false"></button>
+      </div>
+    </div>
+  </div>
+  
